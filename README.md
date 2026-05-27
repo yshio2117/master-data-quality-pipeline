@@ -16,7 +16,7 @@ The pipeline follows a raw → validated → curated architecture commonly used 
 - [Data Quality & Validation](#data-quality--validation)
   - [dbt migration](#in-progress-dbt-migration)
 - [Dashboard (Looker Studio)](#dashboard-looker-studio)
-- [CI/CD (GitHub Actions)](#cicd-github-actions)
+- [CI (GitHub Actions)](#ci-github-actions)
   - [Steps](#steps)
   - [Authentication](#authentication)
 - [Repo Structure](#repo-structure)
@@ -209,7 +209,7 @@ Next steps:
 
 ## Dashboard (Looker Studio)
 
-- Sample pdf Report (dummy customer feedback records for a hotel) is available here: `docs/Report_on_Negative_Review_Reasons.pdf`.
+- [Sample pdf Report (dummy customer feedback records for a hotel)](docs/Report_on_Negative_Review_Reasons.pdf)
 - [Dashboard link](https://lookerstudio.google.com/reporting/a6186eaf-dfec-409e-91ba-79826297d478)
 
 
@@ -226,8 +226,8 @@ Allows filtering by run and drilling down to validated records and extracted rea
 
 <br/>
 
-## CI/CD (GitHub Actions)
-This repository includes a lightweight CI/CD workflow using GitHub Actions.
+## CI (GitHub Actions)
+This repository includes a lightweight CI workflow using GitHub Actions.
 
 ### Triggers
 
@@ -235,11 +235,11 @@ Manual run (workflow_dispatch), and
 Scheduled run (daily cron).
 
 ### Steps
-- Runs unit tests (pytest) first.
-The pipeline executes only if tests pass
-Pipeline execution.
+- Runs unit tests (`pytest`)
+- Executes the pipeline only if tests pass
+- Loads processed records into BigQuery (demo mode uses `WRITE_MODE=TRUNCATE` to avoid accumulating data in the sandbox)
+- Rebuilds reporting views for monitoring dashboards
 
-- Loads results into BigQuery (demo mode uses `WRITE_MODE=TRUNCATE` to avoid accumulating data in the sandbox)
 
 ### Authentication
 
