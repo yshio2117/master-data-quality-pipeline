@@ -3,9 +3,7 @@ name: data-pipeline
 
 on:
   workflow_dispatch: {} # for manual trigger
-  schedule:
-    # everyday at 03:00 UTC
-    - cron: "0 3 * * *"
+
 
 permissions:
   contents: read
