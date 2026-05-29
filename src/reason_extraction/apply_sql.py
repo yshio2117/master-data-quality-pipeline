@@ -1,13 +1,14 @@
 import os
 from pathlib import Path
 from google.cloud import bigquery
-from config.settings import PROJECT_ID,DATASET_ID,REVIEW_VALIDATED_TABLE_ID,REVIEW_REASONS_TABLE_ID
+from config.settings import PROJECT_ID,DATASET_ID,REVIEW_VALIDATED_TABLE_ID,REVIEW_VALIDATED_DEDUP_VIEW_ID,REVIEW_REASONS_TABLE_ID
 
 
 def render_sql(template):
     return template.format(PROJECT_ID=PROJECT_ID, 
                            DATASET_ID=DATASET_ID,
                            REVIEW_VALIDATED_TABLE_ID=REVIEW_VALIDATED_TABLE_ID,
+                           REVIEW_VALIDATED_DEDUP_VIEW_ID=REVIEW_VALIDATED_DEDUP_VIEW_ID,
                            REVIEW_REASONS_TABLE_ID=REVIEW_REASONS_TABLE_ID
                            )
 

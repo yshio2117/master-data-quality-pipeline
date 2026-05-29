@@ -17,7 +17,7 @@ SELECT
   r.review_id,
   r.reason_id
 FROM `{REVIEW_REASONS_TABLE_ID}` r
-JOIN `{REVIEW_VALIDATED_TABLE_ID}_dedup` rv
+JOIN `{REVIEW_VALIDATED_DEDUP_VIEW_ID}` rv
   ON r.review_id = rv.review_id
  AND r.run_id = rv.run_id
 WHERE rv.is_valid = TRUE
@@ -49,7 +49,7 @@ FROM (
       ORDER BY r.confidence DESC, r.reason_id ASC
     ) AS rn
   FROM `{REVIEW_REASONS_TABLE_ID}` r
-  JOIN `{REVIEW_VALIDATED_TABLE_ID}_dedup` rv
+  JOIN `{REVIEW_VALIDATED_DEDUP_VIEW_ID}` rv
     ON r.review_id = rv.review_id
    AND r.run_id = rv.run_id
   WHERE rv.is_valid = TRUE
@@ -144,7 +144,7 @@ WITH valid_reviews AS (
     run_id,
     source_file,
     COUNT(review_id) AS valid_review_count
-  FROM `{REVIEW_VALIDATED_TABLE_ID}_dedup`
+  FROM `{REVIEW_VALIDATED_DEDUP_VIEW_ID}`
   WHERE is_valid = TRUE
   GROUP BY run_id, source_file
 ),
